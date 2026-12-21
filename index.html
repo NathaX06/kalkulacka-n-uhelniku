@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="cs">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulačka n-úhelníku</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="./dist/script.js" defer></script>
+</head>
+
+<body class="bg-light">
+  <main class="container py-5">
+    <header class="mb-4">
+      <h1 class="display-5">Kalkulačka n-úhelníku</h1>
+      <p class="text-secondary">Vypočítejte obvod a obsah pravidelného n-úhelníku a porovnejte výsledky v tabulce.</p>
+    </header>
+
+    <div class="row g-4">
+      <section class="col-12 col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">Nový záznam</h2>
+            <form id="formular">
+              <label for="pocetStran" class="form-label">Počet stran n</label>
+              <input id="pocetStran" name="pocetStran" type="number" class="form-control mb-3" min="3" step="1"
+                value="6" required>
+
+              <label for="zadano" class="form-label">Znám</label>
+              <select id="zadano" name="zadano" class="form-select mb-3">
+                <option value="strana">délku strany a</option>
+                <option value="opsana">poloměr kružnice opsané R</option>
+                <option value="vepsana">poloměr kružnice vepsané r</option>
+              </select>
+
+              <label for="delka" class="form-label">Délka</label>
+              <input id="delka" name="delka" type="number" class="form-control mb-3" min="0" step="any"
+                placeholder="Např. 5" required>
+
+              <button type="submit" class="btn btn-primary w-100">Vypočítat a přidat</button>
+            </form>
+
+            <p id="stav" class="alert alert-info mt-4 mb-0" role="status">Zadejte údaje prvního n-úhelníku.</p>
+
+            <hr class="my-4">
+            <h3 class="h6">Použité vzorce</h3>
+            <dl class="small mb-0">
+              <div class="d-flex justify-content-between border-bottom py-1">
+                <dt>Obvod</dt>
+                <dd class="mb-0">n · a</dd>
+              </div>
+              <div class="d-flex justify-content-between border-bottom py-1">
+                <dt>Obsah</dt>
+                <dd class="mb-0">n · a² / (4 · tan(π/n))</dd>
+              </div>
+              <div class="d-flex justify-content-between border-bottom py-1">
+                <dt>Strana z R</dt>
+                <dd class="mb-0">a = 2 · R · sin(π/n)</dd>
+              </div>
+              <div class="d-flex justify-content-between py-1">
+                <dt>Strana z r</dt>
+                <dd class="mb-0">a = 2 · r · tan(π/n)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+              <div>
+                <h2 class="h5 mb-1">Uložené výsledky</h2>
+                <p id="pocet" class="text-secondary small mb-0">0 záznamů</p>
+              </div>
+              <div class="d-flex flex-wrap align-items-end gap-2">
+                <div>
+                  <label for="razeni" class="form-label small text-secondary mb-1">Seřadit podle</label>
+                  <select id="razeni" name="razeni" class="form-select form-select-sm">
+                    <option value="pridani">Pořadí přidání</option>
+                    <option value="obsah-vzestupne">Obsah ↑</option>
+                    <option value="obsah-sestupne">Obsah ↓</option>
+                    <option value="obvod-vzestupne">Obvod ↑</option>
+                    <option value="obvod-sestupne">Obvod ↓</option>
+                    <option value="pocet-stran">Počet stran</option>
+                  </select>
+                </div>
+                <button id="vymazat" type="button" class="btn btn-outline-secondary btn-sm">Vymazat vše</button>
+              </div>
+            </div>
+
+            <p id="prazdne" class="text-center text-secondary bg-light rounded py-5">Zatím nejsou uloženy žádné
+              výsledky.</p>
+            <div class="table-responsive">
+              <table id="tabulka" class="table table-hover align-middle" hidden>
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Počet stran</th>
+                    <th scope="col">Zadáno</th>
+                    <th scope="col">Strana a</th>
+                    <th scope="col">Obvod</th>
+                    <th scope="col">Obsah</th>
+                  </tr>
+                </thead>
+                <tbody id="radky">
+                </tbody>
+              </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+
+</html>

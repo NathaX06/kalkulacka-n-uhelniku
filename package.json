@@ -1,0 +1,14 @@
+{
+  "name": "n-uhelnik",
+  "version": "1.0.0",
+  "description": "Kalkulačka obvodu a obsahu pravidelného n-úhelníku (TypeScript)",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
